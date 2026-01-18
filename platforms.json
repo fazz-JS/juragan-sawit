@@ -1,0 +1,577 @@
+{{
+  "metadata": {
+    "version": "2.5.0",
+    "total_platforms": 76,
+    "last_updated": "2026-01-18",
+    "author": "fazz-code"
+  },
+  "platforms": {
+    "Instagram": {
+      "url": "https://www.instagram.com/{username}/",
+      "errorMsg": "Sorry, this page isn't available",
+      "existsMsg": "og:description",
+      "invalid_keywords": ["login", "challenge_required"],
+      "category": "social",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Facebook": {
+      "url": "https://www.facebook.com/{username}",
+      "errorMsg": "This content isn't available",
+      "existsMsg": "facebook.com/{username}",
+      "invalid_keywords": ["login", "checkpoint"],
+      "category": "social",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "TikTok": {
+      "url": "https://www.tiktok.com/@{username}",
+      "errorMsg": "Couldn't find this account",
+      "existsMsg": "@{username}",
+      "invalid_keywords": ["captcha", "verify"],
+      "category": "social",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Twitter/X": {
+      "url": "https://twitter.com/{username}",
+      "errorMsg": "This account doesn't exist",
+      "existsMsg": "twitter.com/{username}",
+      "invalid_keywords": ["suspended", "login"],
+      "category": "social",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Threads": {
+      "url": "https://www.threads.net/@{username}",
+      "errorMsg": "Sorry, this page isn't available",
+      "existsMsg": "@{username}",
+      "invalid_keywords": ["login"],
+      "category": "social",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "Snapchat": {
+      "url": "https://www.snapchat.com/add/{username}",
+      "errorMsg": "Sorry, couldn't find",
+      "existsMsg": "snapchat.com/add/{username}",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Pinterest": {
+      "url": "https://www.pinterest.com/{username}",
+      "errorMsg": "Sorry! We couldn't find that page",
+      "existsMsg": "pinterest.com/{username}",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Tumblr": {
+      "url": "https://{username}.tumblr.com",
+      "errorMsg": "There's nothing here",
+      "existsMsg": "{username}.tumblr.com",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Mastodon": {
+      "url": "https://mastodon.social/@{username}",
+      "errorMsg": "The page you are looking for isn't here",
+      "existsMsg": "@{username}",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "Bluesky": {
+      "url": "https://bsky.app/profile/{username}.bsky.social",
+      "errorMsg": "Profile not found",
+      "existsMsg": "{username}.bsky.social",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "VK": {
+      "url": "https://vk.com/{username}",
+      "errorMsg": "Page not found",
+      "existsMsg": "vk.com/{username}",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "Weibo": {
+      "url": "https://weibo.com/n/{username}",
+      "errorMsg": "抱歉，你访问的页面不存在",
+      "existsMsg": "weibo.com",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "LINE": {
+      "url": "https://line.me/ti/p/~{username}",
+      "errorMsg": "User not found",
+      "existsMsg": "line.me",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "KakaoTalk": {
+      "url": "https://open.kakao.com/o/{username}",
+      "errorMsg": "존재하지 않는",
+      "existsMsg": "kakao.com",
+      "invalid_keywords": [],
+      "category": "social",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Telegram": {
+      "url": "https://t.me/{username}",
+      "errorMsg": "If you have <strong>Telegram</strong>, you can contact",
+      "existsMsg": "t.me/{username}",
+      "invalid_keywords": [],
+      "category": "chat",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Discord": {
+      "url": "https://discord.com/users/{username}",
+      "errorMsg": "User not found",
+      "existsMsg": "discord.com",
+      "invalid_keywords": [],
+      "category": "chat",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Reddit": {
+      "url": "https://www.reddit.com/user/{username}",
+      "errorMsg": "Sorry, nobody on Reddit goes by that name",
+      "existsMsg": "reddit.com/user/{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Quora": {
+      "url": "https://www.quora.com/profile/{username}",
+      "errorMsg": "Page Not Found",
+      "existsMsg": "quora.com/profile/{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "StackOverflow": {
+      "url": "https://stackoverflow.com/users/{username}",
+      "errorMsg": "User not found",
+      "existsMsg": "stackoverflow.com/users",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "HackerNews": {
+      "url": "https://news.ycombinator.com/user?id={username}",
+      "errorMsg": "No such user",
+      "existsMsg": "user?id={username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Lemmy": {
+      "url": "https://lemmy.world/u/{username}",
+      "errorMsg": "404",
+      "existsMsg": "lemmy.world/u/{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Kaskus": {
+      "url": "https://www.kaskus.co.id/@{username}",
+      "errorMsg": "Halaman tidak ditemukan",
+      "existsMsg": "kaskus.co.id/@{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "Fandom": {
+      "url": "https://community.fandom.com/wiki/User:{username}",
+      "errorMsg": "There is currently no text",
+      "existsMsg": "User:{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "GitHub": {
+      "url": "https://github.com/{username}",
+      "errorMsg": "Not Found",
+      "existsMsg": "github.com/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "GitLab": {
+      "url": "https://gitlab.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "gitlab.com/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "Bitbucket": {
+      "url": "https://bitbucket.org/{username}",
+      "errorMsg": "We couldn't find the page",
+      "existsMsg": "bitbucket.org/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "SourceForge": {
+      "url": "https://sourceforge.net/u/{username}",
+      "errorMsg": "404",
+      "existsMsg": "sourceforge.net/u/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Launchpad": {
+      "url": "https://launchpad.net/~{username}",
+      "errorMsg": "404",
+      "existsMsg": "launchpad.net/~{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "DockerHub": {
+      "url": "https://hub.docker.com/u/{username}",
+      "errorMsg": "404",
+      "existsMsg": "hub.docker.com/u/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "PyPI": {
+      "url": "https://pypi.org/user/{username}",
+      "errorMsg": "404",
+      "existsMsg": "pypi.org/user/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "npm": {
+      "url": "https://www.npmjs.com/~{username}",
+      "errorMsg": "404",
+      "existsMsg": "npmjs.com/~{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Packagist": {
+      "url": "https://packagist.org/users/{username}",
+      "errorMsg": "404",
+      "existsMsg": "packagist.org/users/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "CodePen": {
+      "url": "https://codepen.io/{username}",
+      "errorMsg": "404",
+      "existsMsg": "codepen.io/{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Replit": {
+      "url": "https://replit.com/@{username}",
+      "errorMsg": "404",
+      "existsMsg": "replit.com/@{username}",
+      "invalid_keywords": [],
+      "category": "developer",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Steam": {
+      "url": "https://steamcommunity.com/id/{username}",
+      "errorMsg": "The specified profile could not be found",
+      "existsMsg": "steamcommunity.com/id/{username}",
+      "invalid_keywords": [],
+      "category": "gaming",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "EpicGames": {
+      "url": "https://www.epicgames.com/site/en-US/user/{username}",
+      "errorMsg": "404",
+      "existsMsg": "epicgames.com",
+      "invalid_keywords": [],
+      "category": "gaming",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Roblox": {
+      "url": "https://www.roblox.com/search/users?keyword={username}",
+      "errorMsg": "No results available",
+      "existsMsg": "roblox.com",
+      "invalid_keywords": [],
+      "category": "gaming",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "XboxLive": {
+      "url": "https://account.xbox.com/en-us/profile?gamertag={username}",
+      "errorMsg": "We couldn't find",
+      "existsMsg": "xbox.com",
+      "invalid_keywords": [],
+      "category": "gaming",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "YouTube": {
+      "url": "https://www.youtube.com/@{username}",
+      "errorMsg": "This channel doesn't exist",
+      "existsMsg": "youtube.com/@{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Twitch": {
+      "url": "https://www.twitch.tv/{username}",
+      "errorMsg": "Sorry. Unless you've got a time machine",
+      "existsMsg": "twitch.tv/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Kick": {
+      "url": "https://kick.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "kick.com/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Vimeo": {
+      "url": "https://vimeo.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "vimeo.com/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "Dailymotion": {
+      "url": "https://www.dailymotion.com/{username}",
+      "errorMsg": "Page not found",
+      "existsMsg": "dailymotion.com/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "SoundCloud": {
+      "url": "https://soundcloud.com/{username}",
+      "errorMsg": "We can't find that user",
+      "existsMsg": "soundcloud.com/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Spotify": {
+      "url": "https://open.spotify.com/user/{username}",
+      "errorMsg": "404",
+      "existsMsg": "spotify.com/user/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Bandcamp": {
+      "url": "https://{username}.bandcamp.com",
+      "errorMsg": "404",
+      "existsMsg": "bandcamp.com",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "Mixcloud": {
+      "url": "https://www.mixcloud.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "mixcloud.com/{username}",
+      "invalid_keywords": [],
+      "category": "content",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "Behance": {
+      "url": "https://www.behance.net/{username}",
+      "errorMsg": "Oops! We can't find that page",
+      "existsMsg": "behance.net/{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "Dribbble": {
+      "url": "https://dribbble.com/{username}",
+      "errorMsg": "Whoops, that page is gone",
+      "existsMsg": "dribbble.com/{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "DeviantArt": {
+      "url": "https://www.deviantart.com/{username}",
+      "errorMsg": "The page you were looking for doesn't exist",
+      "existsMsg": "deviantart.com/{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "high",
+      "check_type": "content"
+    },
+    "ArtStation": {
+      "url": "https://www.artstation.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "artstation.com/{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "Pixiv": {
+      "url": "https://www.pixiv.net/en/users/{username}",
+      "errorMsg": "該当作品は削除されたか",
+      "existsMsg": "pixiv.net",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "Unsplash": {
+      "url": "https://unsplash.com/@{username}",
+      "errorMsg": "404",
+      "existsMsg": "unsplash.com/@{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "500px": {
+      "url": "https://500px.com/p/{username}",
+      "errorMsg": "Oops!",
+      "existsMsg": "500px.com/p/{username}",
+      "invalid_keywords": [],
+      "category": "creative",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "LinkedIn": {
+      "url": "https://www.linkedin.com/in/{username}",
+      "errorMsg": "Page not found",
+      "existsMsg": "linkedin.com/in/{username}",
+      "invalid_keywords": ["authwall", "login"],
+      "category": "professional",
+      "reliability": "low",
+      "check_type": "content"
+    },
+    "AngelList": {
+      "url": "https://angel.co/u/{username}",
+      "errorMsg": "404",
+      "existsMsg": "angel.co/u/{username}",
+      "invalid_keywords": [],
+      "category": "professional",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Crunchbase": {
+      "url": "https://www.crunchbase.com/person/{username}",
+      "errorMsg": "404",
+      "existsMsg": "crunchbase.com/person/{username}",
+      "invalid_keywords": [],
+      "category": "professional",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "AboutMe": {
+      "url": "https://about.me/{username}",
+      "errorMsg": "Page not found",
+      "existsMsg": "about.me/{username}",
+      "invalid_keywords": [],
+      "category": "professional",
+      "reliability": "medium",
+      "check_type": "content"
+    },
+    "Gravatar": {
+      "url": "https://en.gravatar.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "gravatar.com/{username}",
+      "invalid_keywords": [],
+      "category": "professional",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Medium": {
+      "url": "https://medium.com/@{username}",
+      "errorMsg": "404",
+      "existsMsg": "medium.com/@{username}",
+      "invalid_keywords": [],
+      "category": "forum",
+      "reliability": "high",
+      "check_type": "status_code"
+    },
+    "Patreon": {
+      "url": "https://www.patreon.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "patreon.com/{username}",
+      "invalid_keywords": [],
+      "category": "experimental",
+      "reliability": "low",
+      "check_type": "status_code"
+    },
+    "Ko-fi": {
+      "url": "https://ko-fi.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "ko-fi.com/{username}",
+      "invalid_keywords": [],
+      "category": "experimental",
+      "reliability": "medium",
+      "check_type": "status_code"
+    },
+    "BuyMeACoffee": {
+      "url": "https://www.buymeacoffee.com/{username}",
+      "errorMsg": "404",
+      "existsMsg": "buymeacoffee.com/{username}",
+      "invalid_keywords": [],
+      "category": "experimental",
+      "reliability": "medium",
+      "check_type": "status_code"
+    }
+  }
+}
